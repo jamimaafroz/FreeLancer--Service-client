@@ -3,6 +3,7 @@ import { AiFillCodepenCircle } from "react-icons/ai";
 import { FiAlignJustify } from "react-icons/fi";
 import { Link, NavLink } from "react-router";
 import "./Navbar.css";
+import { AuthContext } from "../../main";
 
 const Navbar = () => {
   const links = (

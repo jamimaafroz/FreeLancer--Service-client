@@ -5,6 +5,12 @@ import App from "./App.jsx";
 import { RouterProvider } from "react-router";
 import router from "./components/Routes/Route.jsx";
 
+// export const AuthContext = createContext(null);
+
+// const userInfo = {
+//   email: "alu@borta.com",
+// };
+
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <RouterProvider router={router} />
