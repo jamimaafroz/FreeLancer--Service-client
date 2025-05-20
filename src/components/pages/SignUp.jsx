@@ -2,13 +2,22 @@ import React from "react";
 import { FcGoogle } from "react-icons/fc";
 
 const SignUp = () => {
+  const handleSignUp = (e) => {
+    e.preventDefault();
+    const name = e.target.name.value;
+    const email = e.target.email.value;
+    const password = e.target.password.value;
+    const photo = e.target.photo.value;
+
+    console.log(email, name, photo, password);
+  };
   return (
     <div className="flex justify-center items-center min-h-screen max-w-7xl">
       <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl py-5">
         <h1 className="font-bold text-center text-3xl text-[#00A86B]">
           Sign Up
         </h1>
-        <form className="card-body">
+        <form onSubmit={handleSignUp} className="card-body">
           <fieldset className="fieldset">
             <label className="label text-[#1B4D3E] text-xl">Name</label>
             <input
@@ -19,6 +28,7 @@ const SignUp = () => {
               //   value={email}
               //   onChange={(e) => setEmail(e.target.value)}
             />
+
             <label className="label text-[#1B4D3E] text-xl">Photo Url</label>
             <input
               name="photo"

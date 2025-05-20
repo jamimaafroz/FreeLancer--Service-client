@@ -2,6 +2,7 @@ import React from "react";
 import { AiFillCodepenCircle } from "react-icons/ai";
 import { FiAlignJustify } from "react-icons/fi";
 import { Link, NavLink } from "react-router";
+import "./Navbar.css";
 
 const Navbar = () => {
   const links = (
