@@ -1,10 +1,13 @@
-import React from "react";
+import React, { use } from "react";
 import { AiFillCodepenCircle } from "react-icons/ai";
 import { FiAlignJustify } from "react-icons/fi";
 import { Link, NavLink } from "react-router";
 import "./Navbar.css";
+import { AuthContext } from "../../Context/AuthCOntext";
 
 const Navbar = () => {
+  const { user } = use(AuthContext);
+  console.log(user);
   const links = (
     <>
       <li className="px-2 text-[#1B4D3E]">
@@ -52,12 +55,20 @@ const Navbar = () => {
           <ul className="menu menu-horizontal px-1">{links}</ul>
         </div>
         <div className="navbar-end gap-2">
-          <NavLink to="/Login">
-            <button className="btn btn-outline btn-success">Login</button>
-          </NavLink>
-          <NavLink to="/SignUp">
-            <button className="btn btn-soft btn-success">SignUp</button>
-          </NavLink>
+          {user ? (
+            <a className="btn btn-soft btn-success">LogOut</a>
+          ) : (
+            <NavLink to="/Login">
+              <button className="btn btn-outline btn-success">Login</button>
+            </NavLink>
+          )}
+          {user ? (
+            <a className="btn btn-soft btn-success">SignOut</a>
+          ) : (
+            <NavLink to="/SignUp">
+              <button className="btn btn-soft btn-success">SignUp</button>
+            </NavLink>
+          )}
         </div>
       </div>
     </div>

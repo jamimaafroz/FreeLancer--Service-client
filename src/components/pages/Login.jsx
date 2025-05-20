@@ -1,14 +1,31 @@
-import React from "react";
+import React, { use } from "react";
 import { FcGoogle } from "react-icons/fc";
+import { AuthContext } from "../../Context/AuthCOntext";
 
 const Login = () => {
+  const { LoginUser } = use(AuthContext);
+
+  const handleLogin = (e) => {
+    e.preventDefault();
+    const email = e.target.email.value;
+    const password = e.target.password.value;
+
+    LoginUser(email, password)
+      .then((result) => {
+        console.log(result);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
+
   return (
     <div className="flex justify-center items-center min-h-screen max-w-7xl">
       <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl py-5">
         <h1 className="font-semibold  text-[#00A86B] text-center text-3xl">
           Login Your Account
         </h1>
-        <form className="card-body">
+        <form onSubmit={handleLogin} className="card-body">
           <fieldset className="fieldset">
             <label className="label text-[#1B4D3E] text-xl">Email</label>
             <input
