@@ -1,0 +1,66 @@
+import React from "react";
+import { AiFillCodepenCircle } from "react-icons/ai";
+import { FiAlignJustify } from "react-icons/fi";
+import { Link, NavLink } from "react-router";
+
+const Navbar = () => {
+  const links = (
+    <>
+      <li className="px-2 text-[#1B4D3E]">
+        <Link to="/">Home </Link>
+      </li>
+      <li className="px-2 text-[#1B4D3E]">
+        <Link to="/addTasks">Add Task</Link>
+      </li>
+      <li className="px-2 text-[#1B4D3E]">
+        <Link to="/browse">Browse Tasks</Link>
+      </li>
+      <li className="px-2 text-[#1B4D3E]">
+        <Link to="/myTasks">My Posted Tasks </Link>
+      </li>
+    </>
+  );
+  return (
+    <div className="max-w-7xl mx-auto">
+      <div className="navbar bg-base-100 shadow-sm">
+        <div className="navbar-start">
+          <div className="dropdown">
+            <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
+              <FiAlignJustify />
+            </div>
+            <ul
+              tabIndex={0}
+              className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
+            >
+              {links}
+            </ul>
+          </div>
+          <a className="flex items-center text-center gap-2">
+            <span className="text-3xl text-[#50C878]">
+              <AiFillCodepenCircle />
+            </span>
+            <div className="flex flex-col justify-start text-left">
+              <span className="text-3xl font-bold text-[#50C878]">
+                FreeLancer
+              </span>
+              <span className="text-lg text-[#1B4D3E]">Services</span>
+            </div>
+          </a>
+        </div>
+        <div className="navbar-center hidden lg:flex">
+          <ul className="menu menu-horizontal px-1">{links}</ul>
+        </div>
+        <div className="navbar-end gap-2">
+          <NavLink to="/Login">
+            <button className="btn btn-outline btn-success">Login</button>
+          </NavLink>
+          <NavLink to="/SignUp">
+            <button className="btn btn-soft btn-success">SignUp</button>
+          </NavLink>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Navbar;
