@@ -4,6 +4,7 @@ import "./index.css";
 import App from "./App.jsx";
 import { RouterProvider } from "react-router";
 import router from "./components/Routes/Route.jsx";
+import AuthProvider from "./Context/AuthProvider.jsx";
 
 // export const AuthContext = createContext(null);
 
@@ -13,6 +14,8 @@ import router from "./components/Routes/Route.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <AuthProvider>
+      <RouterProvider router={router} />
+    </AuthProvider>
   </StrictMode>
 );

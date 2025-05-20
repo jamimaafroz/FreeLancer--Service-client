@@ -1,9 +1,11 @@
-import { createUserWithEmailAndPassword } from "firebase/auth";
-import React from "react";
+import React, { use } from "react";
 import { FcGoogle } from "react-icons/fc";
-import { auth } from "../../firebase.init";
+
+import { AuthContext } from "../../Context/AuthCOntext";
 
 const SignUp = () => {
+  const { createUser } = use(AuthContext);
+
   const handleSignUp = (e) => {
     e.preventDefault();
     const name = e.target.name.value;
@@ -13,15 +15,23 @@ const SignUp = () => {
 
     console.log(email, name, photo, password);
 
-    //Create user
-
-    createUserWithEmailAndPassword(auth, email, password)
+    createUser(email, password)
       .then((result) => {
         console.log(result);
       })
       .catch((error) => {
         console.log(error);
       });
+
+    // //Create user
+
+    // createUserWithEmailAndPassword(auth, email, password)
+    //   .then((result) => {
+    //     console.log(result);
+    //   })
+    //   .catch((error) => {
+    //     console.log(error);
+    //   });
   };
   return (
     <div className="flex justify-center items-center min-h-screen max-w-7xl">
