@@ -24,9 +24,9 @@ const HowItWorks = () => {
     },
   ];
   return (
-    <div>
+    <div className="max-w-7xl mx-auto">
       <section className="py-14 bg-white">
-        <div className="max-w-6xl mx-auto px-4 text-center">
+        <div className="max-w-7xl mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold mb-10">How It Works</h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -43,7 +43,7 @@ const HowItWorks = () => {
           </div>
 
           <div className="mt-10">
-            <button className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-full text-lg shadow-lg transition">
+            <button className="bg-[#50C878] hover:bg-[rgb(27,77,62)] text-white px-6 py-3 rounded-full text-lg shadow-lg transition">
               Start Now
             </button>
           </div>

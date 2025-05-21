@@ -5,6 +5,7 @@ import { AuthContext } from "../../Context/AuthCOntext";
 import { useNavigate } from "react-router";
 import { updateProfile } from "firebase/auth";
 import { auth } from "../../firebase.init";
+import Swal from "sweetalert2";
 
 const SignUp = () => {
   const { createUser } = use(AuthContext);
@@ -21,9 +22,11 @@ const SignUp = () => {
     const isLongEnough = password.length >= 6;
 
     if (!hasUpperCase || !hasLowerCase || !isLongEnough) {
-      alert(
-        "Password must contain at least 1 uppercase, 1 lowercase, and be at least 6 characters long."
-      );
+      Swal.fire({
+        icon: "error",
+        title: "Invalid Password",
+        text: "Password must have at least 1 uppercase, 1 lowercase, and be at least 6 characters long.",
+      });
       return;
     }
 
@@ -50,16 +53,6 @@ const SignUp = () => {
       .catch((error) => {
         console.log(error);
       });
-
-    // //Create user
-
-    // createUserWithEmailAndPassword(auth, email, password)
-    //   .then((result) => {
-    //     console.log(result);
-    //   })
-    //   .catch((error) => {
-    //     console.log(error);
-    //   });
   };
   return (
     <div className="flex justify-center items-center min-h-screen max-w-7xl">
@@ -75,8 +68,6 @@ const SignUp = () => {
               type="text"
               className="input"
               placeholder="Your Name"
-              //   value={email}
-              //   onChange={(e) => setEmail(e.target.value)}
             />
 
             <label className="label text-[#1B4D3E] text-xl">Photo URL</label>
@@ -85,8 +76,6 @@ const SignUp = () => {
               type="text"
               className="input"
               placeholder="Your Photo URL"
-              //   value={email}
-              //   onChange={(e) => setEmail(e.target.value)}
             />
             <label className="label text-[#1B4D3E] text-xl">Email</label>
             <input
@@ -94,8 +83,6 @@ const SignUp = () => {
               type="email"
               className="input"
               placeholder="Email"
-              //   value={email}
-              //   onChange={(e) => setEmail(e.target.value)}
             />
 
             <label className="label text-[#1B4D3E] text-xl">Password</label>
