@@ -6,21 +6,37 @@ import "./Navbar.css";
 import { AuthContext } from "../../Context/AuthCOntext";
 
 const Navbar = () => {
-  const { user } = use(AuthContext);
+  const { user, SignOutUser } = use(AuthContext);
   console.log(user);
+
+  const handleSignOut = () => {
+    SignOutUser()
+      .then(() => {
+        alert("Sign Out SuccessFully!");
+      })
+      .Catch((error) => {
+        console.log(error);
+      });
+  };
+
   const links = (
     <>
       <li className="px-2 text-[#1B4D3E]">
         <Link to="/">Home </Link>
       </li>
-      <li className="px-2 text-[#1B4D3E]">
-        <Link to="/addTasks">Add Task</Link>
-      </li>
+
+      {user && (
+        <>
+          <li className="px-2 text-[#1B4D3E]">
+            <Link to="/addTasks">Add Task</Link>
+          </li>
+          <li className="px-2 text-[#1B4D3E]">
+            <Link to="/myTasks">My Posted Tasks </Link>
+          </li>
+        </>
+      )}
       <li className="px-2 text-[#1B4D3E]">
         <Link to="/browse">Browse Tasks</Link>
-      </li>
-      <li className="px-2 text-[#1B4D3E]">
-        <Link to="/myTasks">My Posted Tasks </Link>
       </li>
     </>
   );
@@ -56,7 +72,9 @@ const Navbar = () => {
         </div>
         <div className="navbar-end gap-2">
           {user ? (
-            <a className="btn btn-soft btn-success">LogOut</a>
+            <a onClick={handleSignOut} className="btn btn-soft btn-success">
+              LogOut
+            </a>
           ) : (
             <NavLink to="/Login">
               <button className="btn btn-outline btn-success">Login</button>

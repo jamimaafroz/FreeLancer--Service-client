@@ -7,6 +7,7 @@ import Browse from "../pages/Browse";
 import MyTasks from "../pages/MyTasks";
 import Login from "../pages/Login";
 import SignUp from "../pages/SignUp";
+import PrivateRoute from "../../Routes/PrivateRoute";
 
 const router = createBrowserRouter([
   {
@@ -20,7 +21,12 @@ const router = createBrowserRouter([
       },
       {
         path: "/addTasks",
-        Component: AddTasks,
+        // Component: AddTasks,
+        element: (
+          <PrivateRoute>
+            <AddTasks></AddTasks>
+          </PrivateRoute>
+        ),
       },
       {
         path: "/browse",
