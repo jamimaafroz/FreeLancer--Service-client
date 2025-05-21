@@ -8,6 +8,7 @@ import MyTasks from "../pages/MyTasks";
 import Login from "../pages/Login";
 import SignUp from "../pages/SignUp";
 import PrivateRoute from "../../Routes/PrivateRoute";
+import UpdateTask from "../pages/UpdateTask";
 
 const router = createBrowserRouter([
   {
@@ -38,6 +39,15 @@ const router = createBrowserRouter([
         element: (
           <PrivateRoute>
             <MyTasks></MyTasks>
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "/updateTasks",
+        // Component: MyTasks,
+        element: (
+          <PrivateRoute>
+            <UpdateTask></UpdateTask>
           </PrivateRoute>
         ),
       },

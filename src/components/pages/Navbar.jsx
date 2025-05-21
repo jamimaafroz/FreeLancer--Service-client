@@ -35,6 +35,9 @@ const Navbar = () => {
           <li className="px-2 text-[#1B4D3E]">
             <Link to="/myTasks">My Posted Tasks </Link>
           </li>
+          <li className="px-2 text-[#1B4D3E]">
+            <Link to="/updateTasks">update task</Link>
+          </li>
         </>
       )}
       <li className="px-2 text-[#1B4D3E]">
