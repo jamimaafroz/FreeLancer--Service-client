@@ -2,9 +2,13 @@ import React, { use } from "react";
 import { FcGoogle } from "react-icons/fc";
 
 import { AuthContext } from "../../Context/AuthCOntext";
+import { useNavigate } from "react-router";
+import { updateProfile } from "firebase/auth";
+import { auth } from "../../firebase.init";
 
 const SignUp = () => {
   const { createUser } = use(AuthContext);
+  const navigate = useNavigate();
 
   const handleSignUp = (e) => {
     e.preventDefault();
@@ -12,12 +16,36 @@ const SignUp = () => {
     const email = e.target.email.value;
     const password = e.target.password.value;
     const photo = e.target.photo.value;
+    const hasUpperCase = /[A-Z]/.test(password);
+    const hasLowerCase = /[a-z]/.test(password);
+    const isLongEnough = password.length >= 6;
+
+    if (!hasUpperCase || !hasLowerCase || !isLongEnough) {
+      alert(
+        "Password must contain at least 1 uppercase, 1 lowercase, and be at least 6 characters long."
+      );
+      return;
+    }
 
     console.log(email, name, photo, password);
 
     createUser(email, password)
       .then((result) => {
         console.log(result);
+        navigate("/");
+
+        const profile = {
+          displayName: name,
+          photoURL: photo,
+        };
+
+        updateProfile(auth.currentUser, profile)
+          .then(() => {
+            console.log("Profile picture updated");
+          })
+          .catch((error) => {
+            console.log(error);
+          });
       })
       .catch((error) => {
         console.log(error);
@@ -51,12 +79,12 @@ const SignUp = () => {
               //   onChange={(e) => setEmail(e.target.value)}
             />
 
-            <label className="label text-[#1B4D3E] text-xl">Photo Url</label>
+            <label className="label text-[#1B4D3E] text-xl">Photo URL</label>
             <input
               name="photo"
               type="text"
               className="input"
-              placeholder="Your Photo Url"
+              placeholder="Your Photo URL"
               //   value={email}
               //   onChange={(e) => setEmail(e.target.value)}
             />

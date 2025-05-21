@@ -34,7 +34,12 @@ const router = createBrowserRouter([
       },
       {
         path: "/myTasks",
-        Component: MyTasks,
+        // Component: MyTasks,
+        element: (
+          <PrivateRoute>
+            <MyTasks></MyTasks>
+          </PrivateRoute>
+        ),
       },
       {
         path: "/Login",

@@ -1,9 +1,11 @@
 import React, { use } from "react";
 import { FcGoogle } from "react-icons/fc";
 import { AuthContext } from "../../Context/AuthCOntext";
+import { useNavigate } from "react-router";
 
 const Login = () => {
-  const { LoginUser } = use(AuthContext);
+  const { LoginUser, googleSignIn } = use(AuthContext);
+  const navigate = useNavigate();
 
   const handleLogin = (e) => {
     e.preventDefault();
@@ -13,6 +15,17 @@ const Login = () => {
     LoginUser(email, password)
       .then((result) => {
         console.log(result);
+        navigate("/");
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
+  const handleGoogleSignIn = () => {
+    googleSignIn()
+      .then((result) => {
+        console.log(result.user);
+        navigate("/");
       })
       .catch((error) => {
         console.log(error);
@@ -48,7 +61,10 @@ const Login = () => {
             <button type="submit" className="btn btn-neutral mt-4">
               Login
             </button>
-            <button className="btn bg-white text-black border-[rgb(0,0,0,0.5)]">
+            <button
+              onClick={handleGoogleSignIn}
+              className="btn bg-white text-black border-[rgb(0,0,0,0.5)]"
+            >
               <FcGoogle />
               Login with Google
             </button>

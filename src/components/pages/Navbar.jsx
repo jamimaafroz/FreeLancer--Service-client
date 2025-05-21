@@ -7,14 +7,16 @@ import { AuthContext } from "../../Context/AuthCOntext";
 
 const Navbar = () => {
   const { user, SignOutUser } = use(AuthContext);
+  // const navigate = useNavigate();
   console.log(user);
 
   const handleSignOut = () => {
     SignOutUser()
       .then(() => {
         alert("Sign Out SuccessFully!");
+        // navigate("/Login");
       })
-      .Catch((error) => {
+      .catch((error) => {
         console.log(error);
       });
   };
@@ -81,7 +83,9 @@ const Navbar = () => {
             </NavLink>
           )}
           {user ? (
-            <a className="btn btn-soft btn-success">SignOut</a>
+            <a onClick={handleSignOut} className="btn btn-soft btn-success">
+              SignOut
+            </a>
           ) : (
             <NavLink to="/SignUp">
               <button className="btn btn-soft btn-success">SignUp</button>
