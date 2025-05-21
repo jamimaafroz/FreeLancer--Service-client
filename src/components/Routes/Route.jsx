@@ -59,12 +59,11 @@ const router = createBrowserRouter([
         path: "/SignUp",
         Component: SignUp,
       },
-
-      {
-        path: "/*",
-        element: <ErrorPage></ErrorPage>,
-      },
     ],
+  },
+  {
+    path: "/*",
+    element: <ErrorPage></ErrorPage>,
   },
 ]);
 

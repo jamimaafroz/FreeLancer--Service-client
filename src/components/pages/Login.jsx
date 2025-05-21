@@ -2,6 +2,7 @@ import React, { use } from "react";
 import { FcGoogle } from "react-icons/fc";
 import { AuthContext } from "../../Context/AuthCOntext";
 import { useNavigate } from "react-router";
+import Swal from "sweetalert2";
 
 const Login = () => {
   const { LoginUser, googleSignIn } = use(AuthContext);
@@ -15,6 +16,13 @@ const Login = () => {
     LoginUser(email, password)
       .then((result) => {
         console.log(result);
+        Swal.fire({
+          icon: "success",
+          title: "Login Successful!",
+          text: "Welcome back!",
+          timer: 2000,
+          showConfirmButton: false,
+        });
         navigate("/");
       })
       .catch((error) => {

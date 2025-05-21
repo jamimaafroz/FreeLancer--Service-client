@@ -4,6 +4,7 @@ import { FiAlignJustify } from "react-icons/fi";
 import { Link, NavLink } from "react-router";
 import "./Navbar.css";
 import { AuthContext } from "../../Context/AuthCOntext";
+import Swal from "sweetalert2";
 
 const Navbar = () => {
   const { user, SignOutUser } = use(AuthContext);
@@ -13,7 +14,13 @@ const Navbar = () => {
   const handleSignOut = () => {
     SignOutUser()
       .then(() => {
-        alert("Sign Out SuccessFully!");
+        Swal.fire({
+          icon: "success",
+          title: "signOut Successful!",
+          text: "Thank You",
+          timer: 2000,
+          showConfirmButton: false,
+        });
         // navigate("/Login");
       })
       .catch((error) => {
