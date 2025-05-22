@@ -1,7 +1,6 @@
 import React from "react";
 import { NavLink, useLoaderData } from "react-router";
 import Swal from "sweetalert2";
-// fixed import path
 
 const MyTasks = () => {
   const initialTasks = useLoaderData();
@@ -38,8 +37,10 @@ const MyTasks = () => {
   };
 
   return (
-    <div>
-      <div></div>
+    <div className="max-w-7xl mx-auto  m-10">
+      <div className=" w-full text-center text-3xl  font-bold text-[#035e3c]">
+        My Tasks
+      </div>
 
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 p-6">
         {initialTasks.map((task) => (

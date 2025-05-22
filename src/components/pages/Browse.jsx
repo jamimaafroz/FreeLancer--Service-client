@@ -22,14 +22,22 @@ const Browse = () => {
       });
   }, []);
 
-  if (loading) return <p className="p-4">Loading tasks...</p>;
+  if (loading) {
+    return (
+      <div className="flex justify-center items-center min-h-screen">
+        <span className="loading loading-infinity loading-xl text-primary"></span>
+      </div>
+    );
+  }
   if (error) return <p className="p-4 text-red-600">Error: {error}</p>;
 
   return (
-    <div className="max-w-7xl mx-auto p-6">
-      <h1 className="text-3xl font-bold mb-6 text-[#00A86B]">
-        Browse All Tasks
-      </h1>
+    <div className="max-w-7xl mx-auto p-6 ">
+      <div className="w-full text-center">
+        <h1 className="text-3xl font-bold mb-6 text-[#00A86B]">
+          Browse All Tasks
+        </h1>
+      </div>
 
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {tasks.map((task) => (
