@@ -9,6 +9,7 @@ import Login from "../pages/Login";
 import SignUp from "../pages/SignUp";
 import PrivateRoute from "../../Routes/PrivateRoute";
 import UpdateTask from "../pages/UpdateTask";
+import DetailesTask from "../pages/DetailesTask";
 
 const router = createBrowserRouter([
   {
@@ -36,6 +37,7 @@ const router = createBrowserRouter([
       {
         path: "/myTasks",
         // Component: MyTasks,
+        loader: () => fetch("http://localhost:3000/tasks"),
         element: (
           <PrivateRoute>
             <MyTasks></MyTasks>
@@ -43,14 +45,27 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: "/updateTasks",
-        // Component: MyTasks,
+        path: "/updateTasks/:id",
+        loader: ({ params }) =>
+          fetch(`http://localhost:3000/tasks/${params.id}`),
         element: (
           <PrivateRoute>
-            <UpdateTask></UpdateTask>
+            <UpdateTask />
           </PrivateRoute>
         ),
       },
+
+      {
+        path: "/DetailsTask/:id",
+        loader: ({ params }) =>
+          fetch(`http://localhost:3000/tasks/${params.id}`),
+        element: (
+          <PrivateRoute>
+            <DetailesTask />
+          </PrivateRoute>
+        ),
+      },
+
       {
         path: "/Login",
         Component: Login,

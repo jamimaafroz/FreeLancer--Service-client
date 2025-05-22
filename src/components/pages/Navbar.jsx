@@ -36,6 +36,9 @@ const Navbar = () => {
 
       {user && (
         <>
+          {/* <li className="px-2 text-[#1B4D3E]">
+            <Link to="/DetailsTask">Details</Link>
+          </li> */}
           <li className="px-2 text-[#1B4D3E]">
             <Link to="/addTasks">Add Task</Link>
           </li>
@@ -43,7 +46,7 @@ const Navbar = () => {
             <Link to="/myTasks">My Posted Tasks </Link>
           </li>
           <li className="px-2 text-[#1B4D3E]">
-            <Link to="/updateTasks">update task</Link>
+            <Link to="/updateTasks/:id">update task</Link>
           </li>
         </>
       )}
