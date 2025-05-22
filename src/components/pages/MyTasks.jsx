@@ -1,17 +1,10 @@
-import React, { useState } from "react";
+import React from "react";
 import { NavLink, useLoaderData } from "react-router";
 import Swal from "sweetalert2";
 // fixed import path
 
 const MyTasks = () => {
   const initialTasks = useLoaderData();
-  // Ensure each task has bids initialized to 0 if missing
-  const [tasks, setTasks] = useState(
-    initialTasks.map((task) => ({
-      ...task,
-      bids: task.bids !== undefined ? task.bids : 0,
-    }))
-  );
   console.log(initialTasks);
   const handleDelete = (_id) => {
     console.log(_id);
@@ -44,12 +37,6 @@ const MyTasks = () => {
     });
   };
 
-  const handleBid = (id) => {
-    const updatedTasks = tasks.map((task) =>
-      task._id === id ? { ...task, bids: task.bids + 1 } : task
-    );
-    setTasks(updatedTasks);
-  };
   return (
     <div>
       <div></div>
@@ -72,9 +59,6 @@ const MyTasks = () => {
             <p className="text-sm text-gray-600">
               <span className="font-semibold">Budget:</span> ${task.budget}
             </p>
-            <p className="text-sm text-gray-600">
-              <span className="font-semibold">Bids:</span> {task.bids}
-            </p>
 
             <div className="flex flex-wrap gap-3 pt-4">
               <NavLink to={`/updateTasks/${task._id}`}>
@@ -89,12 +73,6 @@ const MyTasks = () => {
                 className="btn btn-sm btn-error"
               >
                 Delete
-              </button>
-              <button
-                onClick={() => handleBid(task._id)}
-                className="btn btn-sm btn-outline btn-success"
-              >
-                Bids
               </button>
             </div>
           </div>
