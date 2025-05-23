@@ -1,0 +1,57 @@
+import React, { useEffect, useState } from "react";
+import { Link } from "react-router";
+
+const Featured = () => {
+  const [featuredTasks, setFeaturedTasks] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetch("http://localhost:3000/featured-tasks")
+      .then((res) => res.json())
+      .then((data) => {
+        setFeaturedTasks(data);
+        setLoading(false);
+      })
+      .catch((error) => {
+        console.error("Error fetching featured tasks:", error);
+        setLoading(false);
+      });
+  }, []);
+
+  if (loading) {
+    return <p className="text-center text-lg">Loading featured tasks...</p>;
+  }
+
+  return (
+    <section className="my-6">
+      <div className="max-w-7xl mx-auto p-6">
+        <h2 className="text-3xl font-bold text-center mb-8">Featured Tasks</h2>
+        <div className=" grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {featuredTasks.map((task) => (
+            <div
+              key={task._id}
+              className="bg-white border border-gray-200 rounded-xl shadow-md p-6 hover:shadow-lg transition duration-300 space-y-3"
+            >
+              <h2 className="text-xl font-semibold text-[#00A86B]">
+                {task.title}
+              </h2>
+              <p className="text-gray-600 text-sm">
+                <strong>Category:</strong> {task.category}
+              </p>
+              <p className="text-gray-600 text-sm">
+                <strong>Deadline:</strong>{" "}
+                {new Date(task.deadline).toLocaleDateString()}
+              </p>
+              <p className="text-gray-600 text-sm">
+                <strong>Budget:</strong> ${task.budget}
+              </p>
+              <button className="btn btn-sm btn-info mt-2">See Details</button>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Featured;

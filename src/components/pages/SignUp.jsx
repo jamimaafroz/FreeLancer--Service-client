@@ -8,7 +8,7 @@ import { auth } from "../../firebase.init";
 import Swal from "sweetalert2";
 
 const SignUp = () => {
-  const { createUser } = use(AuthContext);
+  const { createUser, googleSignIn } = use(AuthContext);
   const navigate = useNavigate();
 
   const handleSignUp = (e) => {
@@ -54,6 +54,18 @@ const SignUp = () => {
         console.log(error);
       });
   };
+  const handleGoogleSignIn = () => {
+    googleSignIn()
+      .then((result) => {
+        console.log("Google sign-in success:", result.user);
+        navigate("/");
+      })
+      .catch((error) => {
+        console.error("Google Sign-In Error:", error);
+        Swal.fire("Google Sign-In Failed", error.message, "error");
+      });
+  };
+
   return (
     <div className="flex justify-center items-center min-h-screen max-w-7xl">
       <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl py-5">
@@ -96,7 +108,11 @@ const SignUp = () => {
             <button type="submit" className="btn btn-neutral mt-4">
               Sign Up
             </button>
-            <button className="btn bg-white text-black border-[rgb(0,0,0,0.5)]">
+            <button
+              type="button"
+              onClick={handleGoogleSignIn}
+              className="btn bg-white text-black border-[rgb(0,0,0,0.5)]"
+            >
               <FcGoogle />
               Sign Up with Google
             </button>
