@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { NavLink } from "react-router";
+import { Fade } from "react-awesome-reveal";
 
 const Browse = () => {
   const [tasks, setTasks] = useState([]);
@@ -41,26 +42,25 @@ const Browse = () => {
 
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {tasks.map((task) => (
-          <div
-            key={task._id}
-            className="border rounded-xl shadow p-5 hover:shadow-lg transition"
-          >
-            <h2 className="text-xl font-semibold mb-2">{task.title}</h2>
-            <p className="text-gray-700 mb-1">
-              <strong>Category:</strong> {task.category}
-            </p>
-            <p className="text-gray-700 mb-1">
-              <strong>Budget:</strong> ${task.budget}
-            </p>
-            <p className="text-gray-700 mb-3">
-              <strong>Deadline:</strong>{" "}
-              {new Date(task.deadline).toLocaleDateString()}
-            </p>
+          <Fade key={task._id} triggerOnce>
+            <div className="border rounded-xl shadow p-5 hover:shadow-lg transition">
+              <h2 className="text-xl font-semibold mb-2">{task.title}</h2>
+              <p className="text-gray-700 mb-1">
+                <strong>Category:</strong> {task.category}
+              </p>
+              <p className="text-gray-700 mb-1">
+                <strong>Budget:</strong> ${task.budget}
+              </p>
+              <p className="text-gray-700 mb-3">
+                <strong>Deadline:</strong>{" "}
+                {new Date(task.deadline).toLocaleDateString()}
+              </p>
 
-            <NavLink to={`/DetailsTask/${task._id}`}>
-              <button className="btn btn-info btn-sm">See Details</button>
-            </NavLink>
-          </div>
+              <NavLink to={`/DetailsTask/${task._id}`}>
+                <button className="btn btn-info btn-sm">See Details</button>
+              </NavLink>
+            </div>
+          </Fade>
         ))}
       </div>
     </div>
