@@ -2,13 +2,20 @@ import React, { useState } from "react";
 import { NavLink, useLoaderData } from "react-router";
 
 const DetailesTask = () => {
-  const task = useLoaderData(); // This comes from React Router's loader
-  const [bidsCount, setBidsCount] = useState(task.bids || 0);
+  const task = useLoaderData();
+  const savedBids = localStorage.getItem(`bidsCount-${task._id}`);
+  const [bidsCount, setBidsCount] = useState(
+    savedBids ? Number(savedBids) : task.bids || 0
+  );
+
+  const handleBidClick = () => {
+    const newCount = bidsCount + 1;
+    setBidsCount(newCount);
+    localStorage.setItem(`bidsCount-${task._id}`, newCount.toString());
+  };
+
   const { title, category, description, deadline, budget, email, username } =
     task;
-  const handleBidClick = () => {
-    setBidsCount(bidsCount + 1);
-  };
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-10 m-10">

@@ -25,7 +25,7 @@ const HowItWorks = () => {
   ];
   return (
     <div className="max-w-7xl mx-auto">
-      <section className="py-14 bg-white">
+      <section className="py-14 bg-none">
         <div className="max-w-7xl mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold mb-10">How It Works</h2>
 

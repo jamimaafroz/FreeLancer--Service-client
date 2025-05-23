@@ -6,6 +6,22 @@ import { Fade } from "react-awesome-reveal";
 const MyTasks = () => {
   const initialTasks = useLoaderData();
 
+  // Get bids count from localStorage or fallback to task.bids
+  const getBidCount = (taskId, defaultCount = 0) => {
+    const savedCount = localStorage.getItem(`bidsCount-${taskId}`);
+    return savedCount ? Number(savedCount) : defaultCount;
+  };
+
+  const handleShowBids = (taskId, title) => {
+    const bids = getBidCount(taskId, 0);
+    Swal.fire({
+      title: `Bids for "${title}"`,
+      text: `This task has ${bids} ${bids === 1 ? "bid" : "bids"}.`,
+      icon: "info",
+      confirmButtonText: "Close",
+    });
+  };
+
   const handleDelete = (_id) => {
     Swal.fire({
       title: "Are you sure?",
@@ -28,8 +44,7 @@ const MyTasks = () => {
                 text: "Your task has been deleted",
                 icon: "success",
               });
-              // Remove the deleted task from the UI
-              window.location.reload(); // optional: replace with local state update for better UX
+              window.location.reload(); // or update state for better UX
             }
           });
       }
@@ -66,9 +81,15 @@ const MyTasks = () => {
                 <NavLink to={`/DetailsTask/${task._id}`}>
                   <button className="btn btn-sm btn-info">Details</button>
                 </NavLink>
-                <NavLink to={`/taskBids/${task._id}`}>
-                  <button className="btn btn-sm btn-success">Bids</button>
-                </NavLink>
+
+                {/* New Bids Button */}
+                <button
+                  className="btn btn-sm btn-success"
+                  onClick={() => handleShowBids(task._id, task.title)}
+                >
+                  Bids
+                </button>
+
                 <button
                   onClick={() => handleDelete(task._id)}
                   className="btn btn-sm btn-error"

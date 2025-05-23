@@ -29,7 +29,7 @@ const PopularCategories = () => {
   ];
 
   return (
-    <section className="max-w-7xl mx-auto py-10 bg-gray-50">
+    <section className="max-w-7xl mx-auto py-10 bg-none">
       <div className="max-w-7xl mx-auto px-4">
         <h2 className="text-3xl font-bold text-center mb-8">
           Popular Categories
