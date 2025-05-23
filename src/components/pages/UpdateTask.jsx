@@ -20,7 +20,7 @@ const UpdateTask = () => {
       budget: form.budget.value,
     };
 
-    fetch(`http://localhost:3000/tasks/${_id}`, {
+    fetch(`https://freelancer-service-server-rosy.vercel.app/tasks/${_id}`, {
       method: "PUT",
       headers: {
         "content-type": "application/json",

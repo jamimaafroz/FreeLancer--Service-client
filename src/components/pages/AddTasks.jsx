@@ -10,7 +10,7 @@ const AddTasks = () => {
     const formData = new FormData(form);
     const taskData = Object.fromEntries(formData.entries());
     console.log(taskData);
-    fetch("http://localhost:3000/tasks", {
+    fetch("https://freelancer-service-server-rosy.vercel.app/tasks", {
       method: "POST",
       headers: {
         "content-type": "application/json",

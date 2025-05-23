@@ -37,7 +37,8 @@ const router = createBrowserRouter([
       {
         path: "/myTasks",
         // Component: MyTasks,
-        loader: () => fetch("http://localhost:3000/tasks"),
+        loader: () =>
+          fetch("https://freelancer-service-server-rosy.vercel.app/tasks"),
         element: (
           <PrivateRoute>
             <MyTasks></MyTasks>
@@ -47,7 +48,9 @@ const router = createBrowserRouter([
       {
         path: "/updateTasks/:id",
         loader: ({ params }) =>
-          fetch(`http://localhost:3000/tasks/${params.id}`),
+          fetch(
+            `https://freelancer-service-server-rosy.vercel.app/tasks/${params.id}`
+          ),
         element: (
           <PrivateRoute>
             <UpdateTask />
@@ -58,7 +61,9 @@ const router = createBrowserRouter([
       {
         path: "/DetailsTask/:id",
         loader: ({ params }) =>
-          fetch(`http://localhost:3000/tasks/${params.id}`),
+          fetch(
+            `https://freelancer-service-server-rosy.vercel.app/tasks/${params.id}`
+          ),
         element: (
           <PrivateRoute>
             <DetailesTask />

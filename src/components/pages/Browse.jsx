@@ -8,7 +8,7 @@ const Browse = () => {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    fetch("http://localhost:3000/tasks")
+    fetch("https://freelancer-service-server-rosy.vercel.app/tasks")
       .then((res) => {
         if (!res.ok) throw new Error("Failed to fetch tasks");
         return res.json();

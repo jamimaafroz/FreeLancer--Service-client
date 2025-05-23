@@ -7,7 +7,7 @@ const Featured = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch("http://localhost:3000/featured-tasks")
+    fetch("https://freelancer-service-server-rosy.vercel.app/featured-tasks")
       .then((res) => res.json())
       .then((data) => {
         setFeaturedTasks(data);
