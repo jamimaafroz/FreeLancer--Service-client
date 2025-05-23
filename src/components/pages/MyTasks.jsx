@@ -6,7 +6,6 @@ import { Fade } from "react-awesome-reveal";
 const MyTasks = () => {
   const initialTasks = useLoaderData();
 
-  // Get bids count from localStorage or fallback to task.bids
   const getBidCount = (taskId, defaultCount = 0) => {
     const savedCount = localStorage.getItem(`bidsCount-${taskId}`);
     return savedCount ? Number(savedCount) : defaultCount;
@@ -44,7 +43,7 @@ const MyTasks = () => {
                 text: "Your task has been deleted",
                 icon: "success",
               });
-              window.location.reload(); // or update state for better UX
+              window.location.reload();
             }
           });
       }

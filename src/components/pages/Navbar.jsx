@@ -1,27 +1,25 @@
-import React, { use } from "react";
+import React, { useContext } from "react";
 import { AiFillCodepenCircle } from "react-icons/ai";
 import { FiAlignJustify } from "react-icons/fi";
-import { Link, NavLink } from "react-router";
+
 import "./Navbar.css";
 import { AuthContext } from "../../Context/AuthCOntext";
 import Swal from "sweetalert2";
+import { Link, NavLink } from "react-router";
 
-const Navbar = () => {
-  const { user, SignOutUser } = use(AuthContext);
-  // const navigate = useNavigate();
-  console.log(user);
+const Navbar = ({ theme, toggleTheme }) => {
+  const { user, SignOutUser } = useContext(AuthContext);
 
   const handleSignOut = () => {
     SignOutUser()
       .then(() => {
         Swal.fire({
           icon: "success",
-          title: "signOut Successful!",
+          title: "SignOut Successful!",
           text: "Thank You",
           timer: 2000,
           showConfirmButton: false,
         });
-        // navigate("/Login");
       })
       .catch((error) => {
         console.log(error);
@@ -31,22 +29,18 @@ const Navbar = () => {
   const links = (
     <>
       <li className="px-2 text-[#1B4D3E]">
-        <Link to="/">Home </Link>
+        <Link to="/">Home</Link>
       </li>
-
       {user && (
         <>
-          {/* <li className="px-2 text-[#1B4D3E]">
-            <Link to="/DetailsTask">Details</Link>
-          </li> */}
           <li className="px-2 text-[#1B4D3E]">
             <Link to="/addTasks">Add Task</Link>
           </li>
           <li className="px-2 text-[#1B4D3E]">
-            <Link to="/myTasks">My Posted Tasks </Link>
+            <Link to="/myTasks">My Posted Tasks</Link>
           </li>
           <li className="px-2 text-[#1B4D3E]">
-            <Link to="/updateTasks/:id">update task</Link>
+            <Link to="/updateTasks/:id">Update Task</Link>
           </li>
         </>
       )}
@@ -55,6 +49,7 @@ const Navbar = () => {
       </li>
     </>
   );
+
   return (
     <div className="max-w-7xl mx-auto">
       <div className="navbar bg-base-100 shadow-sm">
@@ -82,27 +77,41 @@ const Navbar = () => {
             </div>
           </a>
         </div>
+
         <div className="navbar-center hidden lg:flex">
           <ul className="menu menu-horizontal px-1">{links}</ul>
         </div>
+
         <div className="navbar-end gap-2">
+          {/* Theme Toggle Button */}
+          <button
+            onClick={toggleTheme}
+            className="px-4 py-2 rounded text-sm"
+            style={{
+              backgroundColor: theme === "light" ? "#333" : "#eee",
+              color: theme === "light" ? "#fff" : "#111",
+              border: "none",
+            }}
+          >
+            {theme === "light" ? "Dark Mode" : "Light Mode"}
+          </button>
+
           {user ? (
-            <a onClick={handleSignOut} className="btn btn-soft btn-success">
-              LogOut
-            </a>
-          ) : (
-            <NavLink to="/Login">
-              <button className="btn btn-outline btn-success">Login</button>
-            </NavLink>
-          )}
-          {user ? (
-            <a onClick={handleSignOut} className="btn btn-soft btn-success">
+            <button
+              onClick={handleSignOut}
+              className="btn btn-soft btn-success"
+            >
               SignOut
-            </a>
+            </button>
           ) : (
-            <NavLink to="/SignUp">
-              <button className="btn btn-soft btn-success">SignUp</button>
-            </NavLink>
+            <>
+              <NavLink to="/Login">
+                <button className="btn btn-outline btn-success">Login</button>
+              </NavLink>
+              <NavLink to="/SignUp">
+                <button className="btn btn-soft btn-success">SignUp</button>
+              </NavLink>
+            </>
           )}
         </div>
       </div>
