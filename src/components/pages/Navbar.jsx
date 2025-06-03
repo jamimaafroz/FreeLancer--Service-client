@@ -97,12 +97,36 @@ const Navbar = ({ theme, toggleTheme }) => {
           </button>
 
           {user ? (
-            <button
-              onClick={handleSignOut}
-              className="btn btn-soft btn-success"
-            >
-              SignOut
-            </button>
+            <div className="relative group">
+              <img
+                src={
+                  user.photoURL ||
+                  "https://i.ibb.co/yY4QGtF/placeholder-profile.png"
+                }
+                alt="profile"
+                className="w-10 h-10 rounded-full border-2 border-green-500 cursor-pointer"
+              />
+              <div className="absolute right-0 mt-2 hidden w-52 rounded-lg bg-white p-4 text-sm shadow-md group-hover:block z-50">
+                <p className="font-semibold text-gray-800">
+                  {user.displayName || "No Name"}
+                </p>
+                <p className="text-gray-600 break-words">{user.email}</p>
+                <div className="mt-2">
+                  <Link
+                    to="/profile"
+                    className="text-green-600 hover:underline"
+                  >
+                    View Profile
+                  </Link>
+                </div>
+                <button
+                  onClick={handleSignOut}
+                  className="mt-3 w-full rounded bg-green-500 py-1 text-white hover:bg-green-600"
+                >
+                  Sign Out
+                </button>
+              </div>
+            </div>
           ) : (
             <>
               <NavLink to="/Login">

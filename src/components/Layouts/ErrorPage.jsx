@@ -1,9 +1,23 @@
-import React from "react";
-
+import React, { useEffect } from "react";
 import { FaExclamationTriangle } from "react-icons/fa";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 
 const ErrorPage = () => {
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const navigationEntries = performance.getEntriesByType("navigation");
+    const navigationType = navigationEntries.length
+      ? navigationEntries[0].type
+      : performance.navigation.type;
+
+    if (navigationType === "reload" || navigationType === 1) {
+      // User reloaded the page, redirect to home
+      navigate("/", { replace: true });
+    }
+    // else: first time visit, do nothing and show error page
+  }, [navigate]);
+
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100 max-w-7xl mx-auto px-4 text-center">
       <FaExclamationTriangle className="text-yellow-500 text-6xl mb-4" />

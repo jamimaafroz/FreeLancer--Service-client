@@ -7,7 +7,7 @@ const PrivateRoute = ({ children }) => {
 
   if (loading) {
     return (
-      <div className="flex justify-center items-center min-h-screen">
+      <div className="flex justify-center items-start min-h-screen pt-4">
         <span className="loading loading-infinity loading-xl text-primary"></span>
       </div>
     );

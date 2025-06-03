@@ -1,7 +1,6 @@
 import React from "react";
 import { NavLink, useLoaderData } from "react-router";
 import Swal from "sweetalert2";
-import { Fade } from "react-awesome-reveal";
 
 const MyTasks = () => {
   const initialTasks = useLoaderData();
@@ -54,54 +53,58 @@ const MyTasks = () => {
   };
 
   return (
-    <div className="max-w-7xl mx-auto m-10">
-      <div className="w-full text-center text-3xl font-bold text-[#035e3c]">
+    <div className="max-w-7xl mx-auto my-10 px-4">
+      <h1 className="text-3xl font-bold text-[#035e3c] mb-6 text-center">
         My Tasks
-      </div>
+      </h1>
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 p-6">
-        {initialTasks.map((task) => (
-          <Fade key={task._id} triggerOnce>
-            <div className="bg-white border border-gray-200 rounded-xl shadow-md p-6 hover:shadow-lg transition duration-300 space-y-3">
-              <h2 className="text-xl font-bold text-[#00A86B]">{task.title}</h2>
-
-              <p className="text-sm text-gray-600">
-                <span className="font-semibold">Category:</span> {task.category}
-              </p>
-              <p className="text-sm text-gray-600">
-                <span className="font-semibold">Deadline:</span>{" "}
-                {new Date(task.deadline).toLocaleDateString()}
-              </p>
-              <p className="text-sm text-gray-600">
-                <span className="font-semibold">Budget:</span> ${task.budget}
-              </p>
-
-              <div className="flex flex-wrap gap-3 pt-4">
-                <NavLink to={`/updateTasks/${task._id}`}>
-                  <button className="btn btn-sm btn-warning">Update</button>
-                </NavLink>
-                <NavLink to={`/DetailsTask/${task._id}`}>
-                  <button className="btn btn-sm btn-info">Details</button>
-                </NavLink>
-
-                {/* New Bids Button */}
-                <button
-                  className="btn btn-sm btn-success"
-                  onClick={() => handleShowBids(task._id, task.title)}
-                >
-                  Bids
-                </button>
-
-                <button
-                  onClick={() => handleDelete(task._id)}
-                  className="btn btn-sm btn-error"
-                >
-                  Delete
-                </button>
-              </div>
-            </div>
-          </Fade>
-        ))}
+      <div className="overflow-x-auto">
+        <table className="min-w-full bg-white border border-gray-200 rounded-lg shadow-md">
+          <thead className="bg-[#00A86B] text-white">
+            <tr>
+              <th className="py-3 px-4 text-left">Title</th>
+              <th className="py-3 px-4 text-left">Category</th>
+              <th className="py-3 px-4 text-left">Deadline</th>
+              <th className="py-3 px-4 text-left">Budget</th>
+              <th className="py-3 px-4 text-left">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {initialTasks.map((task) => (
+              <tr
+                key={task._id}
+                className="border-b border-gray-200 hover:bg-gray-100 transition"
+              >
+                <td className="py-3 px-4">{task.title}</td>
+                <td className="py-3 px-4">{task.category}</td>
+                <td className="py-3 px-4">
+                  {new Date(task.deadline).toLocaleDateString()}
+                </td>
+                <td className="py-3 px-4">${task.budget}</td>
+                <td className="py-3 px-4 space-x-2">
+                  <NavLink to={`/updateTasks/${task._id}`}>
+                    <button className="btn btn-sm btn-warning">Update</button>
+                  </NavLink>
+                  <NavLink to={`/DetailsTask/${task._id}`}>
+                    <button className="btn btn-sm btn-info">Details</button>
+                  </NavLink>
+                  <button
+                    onClick={() => handleShowBids(task._id, task.title)}
+                    className="btn btn-sm btn-success"
+                  >
+                    Bids
+                  </button>
+                  <button
+                    onClick={() => handleDelete(task._id)}
+                    className="btn btn-sm btn-error"
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </div>
   );

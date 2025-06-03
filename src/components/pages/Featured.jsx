@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { Fade } from "react-awesome-reveal";
 
 const Featured = () => {
   const [featuredTasks, setFeaturedTasks] = useState([]);
   const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
 
   useEffect(() => {
     fetch("https://freelancer-service-server-rosy.vercel.app/featured-tasks")
@@ -44,7 +45,10 @@ const Featured = () => {
                 <p className="text-gray-600 text-sm">
                   <strong>Budget:</strong> ${task.budget}
                 </p>
-                <button className="btn btn-sm btn-info mt-2">
+                <button
+                  onClick={() => navigate(`/DetailsTask/${task._id}`)}
+                  className="btn btn-sm btn-info mt-2"
+                >
                   See Details
                 </button>
               </div>
